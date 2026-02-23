@@ -1,0 +1,211 @@
+/* ================= Header shell ================= */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky, 50);
+
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid var(--color-gray-200);
+  backdrop-filter: blur(10px);
+}
+
+/* ================= Inner layout ================= */
+
+.header__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-6);
+
+  display: grid;
+  grid-template-columns: auto 1fr auto; /* logo | nav | actions */
+  align-items: center;
+  gap: var(--space-6);
+}
+
+/* ================= Logo ================= */
+
+.header__logo {
+  display: flex;
+  align-items: center;
+}
+
+.header__logo a {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.header__logo img {
+  height: 48px;
+  width: auto;
+  display: block;
+}
+
+/* ================= Desktop nav ================= */
+
+.header__nav {
+  display: flex;
+  justify-content: center;
+}
+
+.header__nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.header__nav-item a {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 12px;
+
+  color: var(--color-gray-700);
+  text-decoration: none;
+  font-size: var(--text-md);
+  font-weight: 600;
+
+  border-radius: 999px;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.header__nav-item a:hover {
+  color: var(--color-gray-900);
+  background: var(--color-gray-100);
+}
+
+.header__nav-item a[aria-current="page"] {
+  color: var(--color-gray-900);
+  background: rgba(152, 202, 74, 0.16);
+}
+
+/* ================= Actions ================= */
+
+.header__actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+/* Jos sun Button-komponentti renderöi sisäisen wrapper-divin, tää auttaa.
+   Jos ei ole, ei haittaa. */
+.header__actions > div {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Mobile toggle button */
+.toggle__mobile-menu {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* ================= Mobile menu overlay (PORTAL) ================= */
+/* HUOM: Ei käytetä #mobile-menu koska id on dynaaminen.
+   Portal renderöi tämän suoraan bodyyn -> toimii aina viewportiin. */
+
+.mobile-menu {
+  display: none; /* desktop */
+}
+
+/* ================= Mobile breakpoint ================= */
+
+@media (max-width: 900px) {
+  .header__inner {
+    grid-template-columns: auto auto; /* logo | actions */
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  /* Hide desktop nav */
+  .header__nav {
+    display: none;
+  }
+
+  /* Hide desktop action group (cart+cta) jos haluat vain hamburgerin mobiilissa */
+  .header__actions > div {
+    display: none;
+  }
+
+  /* Show toggle */
+  .toggle__mobile-menu {
+    display: inline-flex;
+  }
+
+  /* Overlay */
+  .mobile-menu {
+    display: block;
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    z-index: var(--z-overlay, 100);
+    background: rgba(0, 0, 0, 0.4);
+  }
+
+  /* Drawer */
+  .mobile-menu__inner {
+    position: absolute;
+    right: 0;
+    top: 0;
+
+    width: min(86vw, 360px);
+    height: 100dvh;
+
+    background: var(--color-white);
+    border-left: 1px solid var(--color-gray-200);
+
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-4);
+    gap: var(--space-4);
+
+    /* pieni "paneeli" fiilis */
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+  }
+
+  .mobile-menu__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-2);
+  }
+
+  .mobile-menu__header h2 {
+    margin: 0;
+    font-size: var(--text-lg);
+  }
+
+  /* Mobile nav list */
+  .mobile-menu .header__nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: var(--space-2);
+    border-top: 1px solid var(--color-gray-200);
+  }
+
+  .mobile-menu .header__nav-item a {
+    padding: 12px 12px;
+    border-radius: 12px;
+  }
+
+  .mobile-menu .header__actions-mobile {
+    margin-top: auto;
+    display: flex;
+    gap: var(--space-3);
+    border-top: 1px solid var(--color-gray-200);
+    padding: var(--space-3) var(--space-2);
+  }
+
+  .mobile-menu .header__actions-mobile > * {
+    flex: 1;
+  }
+}

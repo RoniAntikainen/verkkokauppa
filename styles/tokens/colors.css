@@ -1,0 +1,31 @@
+:root {
+  /* Base */
+  --color-black: #002809;   /* tummin vihreä */
+  --color-white: #ffffff;
+
+  /* Neutraalit (vaalea käyttöliittymä) */
+  --color-gray-50:  #ffffff;
+  --color-gray-100: #f7f8f5;
+  --color-gray-200: #ecefe6;
+  --color-gray-300: #d9ddcc;
+  --color-gray-400: #bfc6a6;
+  --color-gray-500: #9ca27f;
+  --color-gray-600: #6f7a55;
+  --color-gray-700: #4a5a3b;
+  --color-gray-800: #1f3a1f;
+  --color-gray-900: #002809;
+
+  /* Primary (brand green) */
+  --color-primary: #98ca4a;
+  --color-primary-hover: #89b93f;
+  --color-primary-active: #789f35;
+
+  /* Secondary / Accent */
+  --color-secondary: #b9c56c;   /* vaaleampi vihreä */
+  --color-accent: #c3aa79;      /* lämmin beige */
+
+  /* Status */
+  --color-success: #98ca4a;
+  --color-warning: #c3aa79;
+  --color-danger: #8b2e2e;
+}

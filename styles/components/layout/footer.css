@@ -1,0 +1,83 @@
+/* ================= Footer ================= */
+
+.site-footer {
+  background: var(--color-gray-900); /* tumma pohja */
+  color: var(--color-gray-200);
+  margin-top: 140px;
+}
+
+/* Sisältö */
+.footer__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 72px 24px;
+
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+}
+
+/* Brand */
+.footer__logo {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-white);
+}
+
+.footer__description {
+  margin-top: 14px;
+  max-width: 320px;
+  line-height: 1.7;
+  color: var(--color-gray-300);
+}
+
+/* Columns */
+.footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer__title {
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--color-white);
+}
+
+/* Links & text */
+.footer__link {
+  color: var(--color-gray-300);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.footer__link:hover {
+  color: var(--color-white);
+  text-decoration: underline;
+}
+
+.footer__text {
+  font-size: 0.95rem;
+  color: var(--color-gray-300);
+}
+
+/* Bottom bar */
+.footer__bottom {
+  border-top: 1px solid var(--color-gray-800);
+  padding: 20px 24px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--color-gray-400);
+}
+@media (max-width: 900px) {
+  .footer__inner {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    text-align: center;
+  }
+
+  .footer__description {
+    max-width: none;
+  }
+}

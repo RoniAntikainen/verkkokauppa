@@ -1,0 +1,180 @@
+/* Layout helpers */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 96px 0;
+}
+
+.section__header {
+  max-width: 760px;
+  margin-bottom: 40px;
+}
+
+.section__title {
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-gray-900);
+}
+
+.section__lead {
+  margin-top: 12px;
+  font-size: clamp(1.05rem, 1.2vw, 1.25rem);
+  line-height: 1.7;
+  color: var(--color-gray-700);
+}
+
+
+/* Hero */
+.hero {
+  position: relative;
+  min-height: 72vh;
+  display: grid;
+  align-items: center;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero__sun {
+  position: absolute;
+  right: -140px;
+  bottom: -180px;
+  width: 520px;
+  height: 520px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 2;
+  padding: 120px 0;
+}
+
+.hero__content {
+
+}
+
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.22);
+  color: rgba(255,255,255,0.92);
+  backdrop-filter: blur(8px);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.hero__title {
+  margin-top: 16px;
+  font-size: clamp(2.3rem, 4.2vw, 4.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+.hero__lead {
+  margin-top: 14px;
+  font-size: clamp(1.08rem, 1.35vw, 1.25rem);
+  line-height: 1.7;
+  color: rgba(255,255,255,0.9);
+}
+
+.hero__actions {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Steps */
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width:800px) {
+  .steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stepCard {
+  border: 1px solid var(--color-gray-200);
+  background: var(--color-white);
+  border-radius: 20px;
+  padding: 18px 18px 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.stepCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 44px rgba(0,0,0,0.10);
+}
+
+.stepCard__top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.stepBadge {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: rgba(152, 202, 74, 0.18);
+  color: var(--color-gray-900);
+  font-weight: 800;
+}
+
+.stepCard__title {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.25;
+  color: var(--color-gray-900);
+}
+
+.stepCard__desc {
+  margin: 12px 0 0;
+  color: var(--color-gray-700);
+  line-height: 1.65;
+}
+
+/* Bottom CTA */
+.section--cta {
+  padding-top: 0;
+}
+
+.ctaCard {
+  border: 1px solid rgba(195, 170, 121, 0.35);
+  background: rgba(195, 170, 121, 0.14);
+  border-radius: 24px;
+  padding: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
